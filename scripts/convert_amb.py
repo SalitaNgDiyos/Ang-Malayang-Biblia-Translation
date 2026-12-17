@@ -56,16 +56,56 @@ A_TAG_RE = re.compile(r'<a\b[^>]*>(.*?)</a>', re.I | re.S)
 FONT_TAG_RE = re.compile(r'</?font\b[^>]*>', re.I)
 
 ABOUT_HTML = (
-    '<h2>Ang Malayang Biblia (Bagong Testamento)</h2>'
+    '<h2>Ang Malayang Biblia - Bagong Testamento</h2>'
     '<p>Ang Malayang Biblia (AMB) ay isang malayang salin sa Tagalog ng Bagong Testamento '
     'na nakabatay sa Textus Receptus, na may kasamang Strong\'s Numbers, Greek lemmas, at '
     'pagsusuring gramatikal (morphology) sa bawat salita o parirala.</p>'
     '<p><b>Prepackaged sa Timotheos Bible App</b> (Linux, Windows, Android): '
-    '<a href="https://github.com/SalitaNgDiyos/Timotheos">https://github.com/SalitaNgDiyos/Timotheos</a></p>'
+    '<a href="https://github.com/SalitaNgDiyos/Timotheos-Study-Bible">https://github.com/SalitaNgDiyos/Timotheos-Study-Bible</a></p>'
     '<p>Source &amp; License (CC BY-SA 4.0): '
     '<a href="https://github.com/SalitaNgDiyos/Ang-Malayang-Biblia-Translation">'
     'https://github.com/SalitaNgDiyos/Ang-Malayang-Biblia-Translation</a></p>'
 )
+
+
+def load_about_html(nt_lines) -> str:
+    """Read about= from the .nt property block (supporting \\ continuations),
+    falling back to repo README.md, then ABOUT_HTML."""
+    about = ""
+    i = 0
+    while i < len(nt_lines):
+        ln = nt_lines[i]
+        if ln.lower().startswith("about="):
+            val = ln.split("=", 1)[1]
+            while val.endswith("\\") and i + 1 < len(nt_lines):
+                val = val[:-1] + "\n" + nt_lines[i + 1]
+                i += 1
+            about = re.sub(r"\s+", " ", val).replace("> <", "><").strip()
+            break
+        i += 1
+    if not about:
+        readme_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "README.md")
+        if os.path.isfile(readme_path):
+            with open(readme_path, "r", encoding="utf-8-sig") as rf:
+                about = re.sub(r"\s+", " ", rf.read()).replace("> <", "><").strip()
+    return about or ABOUT_HTML
+
+
+def wrap_copr_html(about: str, title: str) -> str:
+    about = about.strip()
+    if not about:
+        return ""
+    if "<html" in about.lower():
+        return about
+    return (
+        "<!DOCTYPE html>\n"
+        "<html>\n"
+        f"<head><meta charset=\"utf-8\"><title>{html.escape(title)}</title></head>\n"
+        "<body>\n"
+        f"{about}\n"
+        "</body>\n"
+        "</html>\n"
+    )
 
 
 def parse_wt_tags(tags_str: str):
@@ -260,9 +300,12 @@ def build_outputs(nt_path: str, out_dir: str):
             Note TEXT
         );
     """)
+    about_html = load_about_html(lines[total_expected:])
+    copr_html = wrap_copr_html(about_html, "Ang Malayang Biblia, Bagong Testamento")
+
     cur.execute(
         "INSERT INTO Details VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        ("Ang Malayang Biblia (Bagong Testamento)", "AMB", ABOUT_HTML, 4, 0, 1, 0, 1, 0),
+        ("Ang Malayang Biblia, Bagong Testamento", "AMB", about_html, 4, 0, 1, 0, 1, 0),
     )
 
     idx = 0
@@ -312,6 +355,9 @@ def build_outputs(nt_path: str, out_dir: str):
 
             fname = f"{usfm_file_num(book_num):02d}-{ubs}.usfm"
             zf.writestr(fname, "\n".join(usfm_lines) + "\n")
+
+        if copr_html:
+            zf.writestr("copr.htm", copr_html)
 
     cur.executemany("INSERT INTO Bible VALUES (?, ?, ?, ?)", bible_rows)
     cur.executemany("INSERT INTO Notes VALUES (?, ?, ?, ?, ?)", note_rows)
