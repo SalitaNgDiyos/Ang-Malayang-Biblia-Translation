@@ -13,8 +13,9 @@
 3. **Align 1-to-1 with The Bible Maker's `LXX (Brenton)` project layout.** Every chapter, verse count, printed verse label, and KJV-vs-Brenton boundary must match `include/lxx_brenton_defs.inc` and the latest `LXX_Brenton_Brenton-numbered_*_USFM.zip` with **0 empty verses** and **0 `\vp` tags**.
 4. **Never insert `<FI>...<Fi>` or USFM `\add ...\add*` tags.** Do not wrap `po` or any other word in `<FI>` or `\add`—The Bible Maker (TBM) inserts `<FI>` italics automatically on theWord export for unlinked/supplied words.
 5. **Convert biblical money, weight, distance, and volume to modern Philippine pesos (`piso`) and metric units.** Anchor currency at **`600 piso` per drachma/denarius (2026)** and always include the original Greek unit, conversion basis, and **valuation year (`2026`)** in the footnote.
-6. **Preserve the maintainer's edits verbatim.** Always pull the latest commits from `Ang-Malayang-Biblia-Translation` before editing or rebuilding any book; never overwrite verses already edited in the repo.
-7. **Privacy & GitHub attribution.** Never put the maintainer's real/full name in any GitHub file, commit, or release. Never push to or modify GitHub repositories unless explicitly asked; attribute commits and patches strictly to `Teofilo <46296587+SalitaNgDiyos@users.noreply.github.com>` with zero AI co-author trailers.
+6. **Preserve the maintainer's edits verbatim.** Always pull the latest commits from `Ang-Malayang-Biblia-Translation` before translating or rebuilding any book; never overwrite verses already edited in the repo.
+7. **Never modify Bible book files in the repository.** Agents are **not allowed** to edit or overwrite the plain-text Bible book files (`01 Genesis`, `02 Exodus`, ..., `40 Matthew`–`66 Revelation`) directly. Always deliver updated translations as verified **USFM 3.0** files (`.usfm` / `_USFM.zip`) so the maintainer can review and update the repository himself.
+8. **Privacy & GitHub attribution.** Never put the maintainer's real/full name in any GitHub file, commit, or release. Never push to or modify GitHub repositories unless explicitly asked; attribute commits and patches strictly to `Teofilo <46296587+SalitaNgDiyos@users.noreply.github.com>` with zero AI co-author trailers.
 
 ## 2. Authoritative Repositories & Current Baselines
 
@@ -93,7 +94,7 @@ Per AMB `README.md` and AMB NT conventions, convert all biblical currency units 
 
 Example: `<RF>Gr. 1,000 didrakma. Ang isang didrakma ay dalawang drakma; ang isang drakma ay katumbas ng isang araw na sahod ng manggagawa na humigit-kumulang 600 piso (2026).<Rf>`
 
-*(For `χρυσοῦς` / gold pieces in Gen 37:28 and Gen 45:22, confirm the maintainer's preferred gold-to-peso rate before converting.)*
+*(For `χρυσοῦς` / gold pieces — e.g., `Gen 24:22`, `Gen 37:28`, `Gen 45:22` — **keep the gold translation** (`pirasong ginto`) rather than converting to pesos.)*
 
 ## 6. Approved OT House Lexicon
 
@@ -105,7 +106,9 @@ Example: `<RF>Gr. 1,000 didrakma. Ang isang didrakma ay dalawang drakma; ang isa
 | `υἱός` / `θυγάτηρ` / `ἄνδρες` | `anak na lalake` / `anak na babae` / `mga kalalakihan` | LXX age idiom `υἱὸς ... ἐτῶν` -> `taong gulang` |
 | `πρεσβυτέρα` | `nakatatandang babae` | Feminine comparative (`Gen 19:31, 33, 34, 37; 29:26`) |
 | `υἱὸν τοῦ υἱοῦ αὐτοῦ` / `ἄνθρωποι ἀδελφοί` | `na apo niyang lalake` / `magkamag-anak` | Kinship idioms |
-| `διαθήκη` / `διατηρέω` | `Testamento` / `patuloy na tutupdin` | Contextually `kalooban` in `Gen 6:18` |
+| `διαθήκη` / `διατηρέω` | `Testamento` (God) / `kasunduan` (human-to-human) / `patuloy na tutupdin` | Use `kasunduan` for human pacts (`Gen 21:27, 32; 26:28; 31:44`); contextually `kalooban` in `Gen 6:18` |
+| `οἶνος` / `σίκερα` | `katas ng ubas` / `alak` | Always `katas ng ubas` for `οἶνος`; reserve `alak` for `σίκερα` |
+| `Φρέαρ τοῦ ὅρκου` | `Balon ng Panunumpa` | With `<RF>o Beerseba<Rf>` where appropriate (`Gen 21:31–33; 26:23, 33; 28:10; 46:1, 5`) |
 | `κληρονομέω` / `κληρονόμος` | `tagapagmana` / `magiging tagapagmana` | — |
 | `συντάσσω` / `εἰς ὥρας` | `isasaayos` / `at oras`, `sa takdang oras` | `Gen 18:10, 14, 19` |
 | `πύλη` / `πλατεῖα` | `tarangkahan` / `sa gitna ng kalsada` | Reserve `pintuan` for `θύρα` |
