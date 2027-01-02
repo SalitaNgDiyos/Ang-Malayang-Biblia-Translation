@@ -153,10 +153,11 @@ Punctuate and paragraph continuously as if there were no verse numbers (never ad
 - Zero spaces inside or around tags; zero anomalies (`<CM><PF><PF>`, `<PF><PI1>`, bare `<PI>`, `<CM><PI0><PF0>`, `<CM><CM>`).
 - **Zero `<FI>...<Fi>` and zero `\add ...\add*` tags.**
 
-## 9. Deliverable Naming & Pre-Delivery QA Checklist
+## 9. Deliverable Naming, Release Hygiene & Pre-Delivery QA Checklist
 
 - **Deliverable filenames:** Append local `Asia/Manila` (`UTC+8`) timestamp `_YYYY-MM-DD_HHMM` (e.g., `AMB-OT-Brenton_GEN_2026-12-31_1205_USFM.zip`).
 - **Plain-text repo books:** Named with 2-digit prefix + English title (`01 Genesis`, `02 Exodus`, ..., `40 Matthew`–`66 Revelation`) with `Book C:V ` line prefixes. About/copyright pages (`README.md`, USFM `copr.htm`, `.bbli` Details) are **Filipino-only** and reference **Timotheos Bible App**.
+- **GitHub Release Hygiene:** Keep GitHub Releases clean—whenever publishing a new release or cleaning up releases, remove deprecated/superseded releases (and their tags), remove duplicate or outdated assets (such as old `amb+.*` files), and keep only the latest backup snapshot in `tbm-backups` (never accumulate older backup `.tbm.zip` files).
 
 Before delivering any AMB-OT book or USFM export, verify programmatically:
 - [ ] Latest commits pulled from `Ang-Malayang-Biblia-Translation`, `LXX-Strongs-and-Morph-Codes`, and `The-Greek-Bible-English-Lexicons`
@@ -166,3 +167,4 @@ Before delivering any AMB-OT book or USFM export, verify programmatically:
 - [ ] `0` empty verses, `0` `\vp` tags, `0` `<FI>`/`\add` tags, `0` `KJV:` footnotes, `0` tag-order anomalies
 - [ ] All money/measure units converted to 2026 Philippine pesos (`600 piso`/drachma) and metric units with Greek unit + valuation year `(2026)` in footnotes
 - [ ] House lexicon, 1990s conversational Filipino register, `pare_pares` pronoun placement, and 6-rule proper-name transliteration verified
+- [ ] On GitHub Releases (when releasing/cleaning up): deprecated/superseded releases and older backup assets removed so only the latest release and latest `tbm-backups` snapshot remain
